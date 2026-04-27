@@ -33,6 +33,7 @@ const (
 	CreateImageModelDallE2    = "dall-e-2"
 	CreateImageModelDallE3    = "dall-e-3"
 	CreateImageModelGptImage1 = "gpt-image-1"
+	CreateImageModelGptImage2 = "gpt-image-2"
 )
 
 const (

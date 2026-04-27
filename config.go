@@ -3,6 +3,7 @@ package openai
 import (
 	"net/http"
 	"regexp"
+	"time"
 )
 
 const (
@@ -65,7 +66,10 @@ func DefaultConfig(authToken string) ClientConfig {
 		AssistantVersion: defaultAssistantVersion,
 		OrgID:            "",
 
-		HTTPClient: &http.Client{},
+		// 默认超时是90s，图片生成需要更长的TTL
+		HTTPClient: &http.Client{
+			Timeout: 10 * time.Minute,
+		},
 
 		EmptyMessagesLimit: defaultEmptyMessagesLimit,
 	}
