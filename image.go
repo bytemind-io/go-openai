@@ -190,6 +190,11 @@ func (c *Client) CreateEditImage(ctx context.Context, request ImageEditRequest) 
 		}
 	}
 
+	err = builder.WriteField("model", request.Model)
+	if err != nil {
+		return
+	}
+
 	err = builder.WriteField("prompt", request.Prompt)
 	if err != nil {
 		return
